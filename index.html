@@ -125,7 +125,7 @@ input[type=range]{width:100%;accent-color:#d8f56a;height:28px}
 .note{font-size:13px;color:var(--mute);margin:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#111;font:700 14px Brown,sans-serif;padding:12px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
-#wrapped{background:linear-gradient(180deg,#121212,#17152a 40%,#121212)}
+#wrapped{background:linear-gradient(180deg,#121212,#17152a 40%,#121212);border-top:1px solid var(--line)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .tabs button[aria-selected=true]{background:var(--lav);color:#111;border-color:var(--lav)}
 .maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
@@ -171,9 +171,9 @@ footer b{font:900 16px Brown,sans-serif;color:var(--ink)}
 <body>
 <nav>
   <a class="logo" href="#top"><span data-n1>Streamed</span> <i data-n2>Studio</i></a>
+  <a class="l" href="#wrapped">Make your Wrapped</a>
   <a class="l" href="#presets">Presets</a>
   <a class="l" href="#generator">Generator</a>
-  <a class="l" href="#wrapped">Make your Wrapped</a>
   <span class="vol">Vol. 2026</span>
 </nav>
 
@@ -188,44 +188,6 @@ footer b{font:900 16px Brown,sans-serif;color:var(--ink)}
   <div class="fan" id="fan"></div>
   <div class="facts"><span><b>30</b>presets</span><span><b>6</b>patterns</span><span><b>8</b>palettes</span><span><b>3</b>story pages</span></div>
 </header>
-
-<section class="band" id="presets">
-  <div class="wrap">
-    <div class="head"><h2>30 ready-made prints</h2><p>Each one is 1080 × 1350 (4:5). Drag through the reel, then open a print to save it.</p></div>
-  </div>
-  <div class="car" id="car" tabindex="0" role="listbox" aria-label="Gradient presets, use left and right arrow keys"></div>
-  <div class="wrap">
-    <div class="cbar">
-      <span class="hint">Drag, swipe sideways or use ← → keys</span>
-      <div class="cnav"><button id="cprev" aria-label="Previous preset">‹</button><input type="range" id="cslide" min="0" max="29" step="1" value="0" aria-label="Preset position"><button id="cnext" aria-label="Next preset">›</button></div>
-      <span class="cnt" id="ccnt">1 / 30</span>
-    </div>
-    <div class="cdl"><button class="pri" id="cget">Download <span id="cname"></span></button></div>
-  </div>
-</section>
-
-<section class="band" id="generator">
-  <div class="wrap">
-    <div class="head"><h2>Mix your own</h2><p>Pick any of the 30 presets to edit it, or build your own from a pattern. Export a still PNG, or switch to Video for a looping clip that reacts when you hover.</p></div>
-    <div class="press">
-      <div class="stage" id="stage"><canvas id="gen" aria-label="Generated gradient preview"></canvas><div class="fxrow" id="fxrow" hidden><span id="fxO"></span><button class="pause" id="pause">Pause preview</button></div></div>
-      <div class="ctl">
-        <h3>Gradient generator</h3>
-        <div class="mode" id="mode"><button type="button" data-m="image" aria-pressed="true">Image</button><button type="button" data-m="video" aria-pressed="false">Video</button></div>
-        <button class="big" id="rand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Generate random gradient</button>
-        <div><div class="lv">Start from<output id="srcO"></output></div><div class="src" id="src"></div></div>
-        <div><div class="lv">Pattern</div><div class="pills" id="pattern"></div></div>
-        <div><div class="lv">Palette<output id="palO"></output></div><div class="pills p5" id="palette"></div><div class="sw" id="sw" style="margin-top:12px"></div></div>
-        <label><div class="lv">Grain<output id="grainO"></output></div><input type="range" id="grain" min="0" max="100"></label>
-        <label><div class="lv">Softness<output id="softO"></output></div><input type="range" id="soft" min="0" max="100"></label>
-        <label><div class="lv">Rotation<output id="rotO"></output></div><input type="range" id="rot" min="0" max="359"></label>
-        <div><div class="lv">Aspect ratio</div><div class="seg" id="aspect"></div></div>
-        <div><div class="lv">Resolution</div><div class="seg" id="res"></div></div>
-        <div class="row2"><button class="pri" id="dl">Download PNG</button><button id="reset">Reset controls</button></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="band" id="wrapped">
   <div class="wrap">
@@ -274,6 +236,44 @@ footer b{font:900 16px Brown,sans-serif;color:var(--ink)}
         </div>
         <div class="seg" id="wres" style="margin-top:12px"></div>
         <p class="note" style="margin-top:12px">Sample entries are filled in so you can see the layout. Your text is remembered on this device; photos are not saved.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="presets">
+  <div class="wrap">
+    <div class="head"><h2>30 ready-made prints</h2><p>Each one is 1080 × 1350 (4:5). Drag through the reel, then open a print to save it.</p></div>
+  </div>
+  <div class="car" id="car" tabindex="0" role="listbox" aria-label="Gradient presets, use left and right arrow keys"></div>
+  <div class="wrap">
+    <div class="cbar">
+      <span class="hint">Drag, swipe sideways or use ← → keys</span>
+      <div class="cnav"><button id="cprev" aria-label="Previous preset">‹</button><input type="range" id="cslide" min="0" max="29" step="1" value="0" aria-label="Preset position"><button id="cnext" aria-label="Next preset">›</button></div>
+      <span class="cnt" id="ccnt">1 / 30</span>
+    </div>
+    <div class="cdl"><button class="pri" id="cget">Download <span id="cname"></span></button></div>
+  </div>
+</section>
+
+<section class="band" id="generator">
+  <div class="wrap">
+    <div class="head"><h2>Mix your own</h2><p>Pick any of the 30 presets to edit it, or build your own from a pattern. Export a still PNG, or switch to Video for a looping clip that reacts when you hover.</p></div>
+    <div class="press">
+      <div class="stage" id="stage"><canvas id="gen" aria-label="Generated gradient preview"></canvas><div class="fxrow" id="fxrow" hidden><span id="fxO"></span><button class="pause" id="pause">Pause preview</button></div></div>
+      <div class="ctl">
+        <h3>Gradient generator</h3>
+        <div class="mode" id="mode"><button type="button" data-m="image" aria-pressed="true">Image</button><button type="button" data-m="video" aria-pressed="false">Video</button></div>
+        <button class="big" id="rand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Generate random gradient</button>
+        <div><div class="lv">Start from<output id="srcO"></output></div><div class="src" id="src"></div></div>
+        <div><div class="lv">Pattern</div><div class="pills" id="pattern"></div></div>
+        <div><div class="lv">Palette<output id="palO"></output></div><div class="pills p5" id="palette"></div><div class="sw" id="sw" style="margin-top:12px"></div></div>
+        <label><div class="lv">Grain<output id="grainO"></output></div><input type="range" id="grain" min="0" max="100"></label>
+        <label><div class="lv">Softness<output id="softO"></output></div><input type="range" id="soft" min="0" max="100"></label>
+        <label><div class="lv">Rotation<output id="rotO"></output></div><input type="range" id="rot" min="0" max="359"></label>
+        <div><div class="lv">Aspect ratio</div><div class="seg" id="aspect"></div></div>
+        <div><div class="lv">Resolution</div><div class="seg" id="res"></div></div>
+        <div class="row2"><button class="pri" id="dl">Download PNG</button><button id="reset">Reset controls</button></div>
       </div>
     </div>
   </div>
