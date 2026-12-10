@@ -110,6 +110,8 @@ input[type=range]{width:100%;accent-color:#d8f56a;height:28px}
 .pills button{font:500 14px Usual,sans-serif;background:linear-gradient(180deg,#2c2c2e,#232325);border-color:#45454c;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pills button[aria-pressed=true]{background:linear-gradient(100deg,#b9f0c6,#d8f56a);color:#111;border-color:transparent}
 .pills.p5 button[aria-pressed=true]{background:var(--pg);color:#111;border-color:transparent}
+.editing{margin:-8px 0 0;font-size:14px;color:var(--mute)}
+.editing b{color:var(--ink);font-weight:500}
 .src{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
 .src button{all:unset;flex:none;width:58px;aspect-ratio:4/5;border-radius:8px;overflow:hidden;cursor:pointer;scroll-snap-align:start;outline:2px solid transparent;outline-offset:2px;position:relative;background:#26262b}
 .src button img{width:100%;height:100%;object-fit:cover;display:block}
@@ -272,14 +274,14 @@ footer b{font:900 16px Brown,sans-serif;color:var(--ink)}
 
 <section class="band" id="generator">
   <div class="wrap">
-    <div class="head"><h2>Mix your own</h2><p>Pick any of the 30 presets to edit it, or build your own from a pattern. Export a still PNG, or switch to Video for a looping clip that reacts when you hover.</p></div>
+    <div class="head"><h2>Mix your own</h2><p>The preset selected in the reel above opens here to edit, or build your own from a pattern. Export a still PNG, or switch to Video for a looping clip that reacts when you hover.</p></div>
     <div class="press">
       <div class="stage" id="stage"><canvas id="gen" aria-label="Generated gradient preview"></canvas><div class="fxrow" id="fxrow" hidden><span id="fxO"></span><button class="pause" id="pause">Pause preview</button></div></div>
       <div class="ctl">
         <h3>Gradient generator</h3>
         <div class="mode" id="mode"><button type="button" data-m="image" aria-pressed="true">Image</button><button type="button" data-m="video" aria-pressed="false">Video</button></div>
         <button class="big" id="rand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Generate random gradient</button>
-        <div><div class="lv">Start from<output id="srcO"></output></div><div class="src" id="src"></div></div>
+        <p class="editing" id="srcO" aria-live="polite"></p>
         <div><div class="lv">Pattern</div><div class="pills" id="pattern"></div></div>
         <div><div class="lv">Palette<output id="palO"></output></div><div class="pills p5" id="palette"></div><div class="sw" id="sw" style="margin-top:12px"></div></div>
         <label><div class="lv">Grain<output id="grainO"></output></div><input type="range" id="grain" min="0" max="100"></label>
@@ -352,7 +354,7 @@ function layout(){
     c.style.transform=`translateX(${d*sp}px) translateZ(${Math.min(a,4)*60}px) rotateY(${-dc*12}deg)`;
     c.style.zIndex=100-Math.round(a*10);c.classList.toggle('mid',a<.5)});
   const k=Math.round(pos);
-  if(k!==shown){shown=k;$('#ccnt').textContent=`${k+1} / ${N}`;$('#cslide').value=k;$('#cname').textContent=nice(PRESETS[k]);cards.forEach((c,i)=>c.setAttribute('aria-selected',i===k))}
+  if(k!==shown){shown=k;$('#ccnt').textContent=`${k+1} / ${N}`;$('#cslide').value=k;$('#cname').textContent=nice(PRESETS[k]);cards.forEach((c,i)=>c.setAttribute('aria-selected',i===k));clearTimeout(layout.t);layout.t=setTimeout(()=>{if(typeof loadPreset==='function'&&S.src!==PRESETS[k]){loadPreset(PRESETS[k]);sync()}},260)}
 }
 function tick(){pos+=(target-pos)*.14;if(Math.abs(target-pos)<.002)pos=target;layout();crAF=pos!==target?requestAnimationFrame(tick):0}
 const go=v=>{target=clampP(v);if(!crAF)crAF=requestAnimationFrame(tick)};
@@ -397,7 +399,7 @@ function guessPalette(img){try{const c=document.createElement('canvas');c.width=
   for(let i=0;i<d.length;i+=4){const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn<.3)continue;let h=mx===r?((g-b)/(mx-mn))%6:mx===g?(b-r)/(mx-mn)+2:(r-g)/(mx-mn)+4;h=(h*60+360)%360;const k=Math.floor(h/30);hs[k]=(hs[k]||0)+1}
   const top=Object.entries(hs).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>+e[0]*30);const has=(a,b)=>top.some(h=>h>=a&&h<b);
   if(has(240,290)&&has(60,180))return"Ultraviolet";if(has(240,290))return"Glacier";if(has(290,345))return"Afterglow";if(has(0,30)&&has(90,180))return"Prism";if(has(0,60))return"Ember";if(has(60,180))return"Acid";return"Coral"}catch(e){return"Ultraviolet"}}
-$('#lbCust').onclick=()=>{if(!open)return;const p=open;loadPreset(p);S.mode='image';hide();sync();const b=$(`#src button[data-v="${p}"]`);b&&b.scrollIntoView({block:'nearest',inline:'center'});$('#generator').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});toast(`${nice(p)} is open in the generator. Edit away.`)};
+$('#lbCust').onclick=()=>{if(!open)return;const p=open;loadPreset(p);S.mode='image';hide();sync();$('#generator').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});toast(`${nice(p)} is open in the generator. Edit away.`)};
 
 /* ---------- generator ---------- */
 const PAL={
@@ -416,7 +418,6 @@ const RES=[1080,2160];
 const DEF={pattern:"Echo",palette:"Ultraviolet",grain:40,soft:45,rot:0,aspect:0,res:0,seed:7,mode:"image",src:null};
 let S={...DEF};
 $('#pattern').innerHTML=PATTERNS.map(p=>`<button type="button" data-v="${p}">${p}</button>`).join('');
-$('#src').innerHTML=`<button type="button" data-v="" aria-label="Build your own from a pattern"><span class="own">Build<br>your own</span></button>`+PRESETS.map(p=>`<button type="button" data-v="${p}" aria-label="Edit ${nice(p)}" title="${nice(p)}"><img src="thumbs/${p}.webp" alt="" loading="lazy"></button>`).join('');
 $('#palette').innerHTML=`<button type="button" data-v="Original" style="--pg:linear-gradient(100deg,#d8f56a,#9ea1ff)">Original</button>`+Object.keys(PAL).map(p=>`<button type="button" data-v="${p}" style="--pg:linear-gradient(100deg,${PAL[p][1]},${PAL[p][2]})">${p}</button>`).join('');
 $('#aspect').innerHTML=ASPECTS.map((a,i)=>`<button type="button" data-i="${i}">${a[0]}</button>`).join('');
 $('#res').innerHTML=RES.map((r,i)=>`<button type="button" data-i="${i}">${r} px</button>`).join('');
@@ -523,7 +524,7 @@ $('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'Play pre
 function sync(){
   const press=(sel,f)=>$$(sel+' button').forEach(b=>b.setAttribute('aria-pressed',f(b)));
   if(S.src&&!PRESETS.includes(S.src))S.src=null;if(!S.src&&S.palette==='Original')S.palette=DEF.palette;
-  press('#src',b=>b.dataset.v===(S.src||''));$('#srcO').textContent=S.src?nice(S.src):'Your own pattern';
+  $('#srcO').innerHTML=S.src?`Editing <b>${nice(S.src)}</b>, the preset selected above`:'Editing <b>your own pattern</b>. Pick a preset above to edit it instead';
   $('#palette button[data-v=Original]').hidden=!S.src;
   press('#pattern',b=>!S.src&&b.dataset.v===S.pattern);press('#palette',b=>b.dataset.v===S.palette);press('#mode',b=>b.dataset.m===S.mode);
   press('#aspect',b=>+b.dataset.i===S.aspect);press('#res',b=>+b.dataset.i===S.res);
@@ -542,7 +543,7 @@ try{const v=JSON.parse(localStorage.getItem('gs-gen'));if(v&&(PAL[v.palette]||v.
 let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(sync)};
 const pick=(sel,fn)=>$(sel).onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){fn(b);later()}};
 pick('#pattern',b=>{S.pattern=b.dataset.v;if(S.src){S.src=null;if(S.palette==='Original')S.palette=DEF.palette;S.soft=DEF.soft;S.grain=DEF.grain}});
-pick('#src',b=>loadPreset(b.dataset.v||null));pick('#palette',b=>S.palette=b.dataset.v);pick('#mode',b=>S.mode=b.dataset.m);
+pick('#palette',b=>S.palette=b.dataset.v);pick('#mode',b=>S.mode=b.dataset.m);
 pick('#aspect',b=>S.aspect=+b.dataset.i);pick('#res',b=>S.res=+b.dataset.i);
 for(const k of['grain','soft','rot'])$('#'+k).oninput=e=>{S[k]=+e.target.value;later()};
 function loadPreset(p){if(!p){S={...S,src:null,palette:S.palette==='Original'?DEF.palette:S.palette,soft:DEF.soft,grain:DEF.grain};return}
@@ -579,7 +580,7 @@ $('#dl').onclick=()=>{if(S.mode==='video'){recordVideo();return}const [W,H]=dims
 }
 if(S.src)loadBase(S.src);
 new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){preloadAll();ob.disconnect()}},{rootMargin:'600px'}).observe($('#generator'));
-$('#src').addEventListener('pointerover',e=>{const b=e.target.closest('button[data-v]');if(b&&b.dataset.v)loadBase(b.dataset.v)});
+
 sync();
 
 /* ---------- Wrapped maker ---------- */
