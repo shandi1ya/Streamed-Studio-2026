@@ -568,12 +568,12 @@ sync();
 
 /* ---------- Wrapped maker ---------- */
 const PW=2160,PH=2880;
-const SAMPLE={l_swipe:"SWIPE FOR MORE",l_cover:"COVER ARTIST",l_total:"TOTAL STREAMS OF COVERS MADE IN 2026",l_foot1:"WRAPPED/FORDESIGNERS",l_topart:"Top Artists",l_topsong:"Top Songs",l_tstream:"Total Streams",l_tgenre:"Top Genre",l_foot2:"WRAPPED/FORDESIGNERS",name:"Alex Rivera",total1:"48,213",total2:"48,213",genre:"Indie Pop",title3:"My Top Cover Arts",
+const SAMPLE={l_swipe:"SWIPE FOR MORE",l_cover:"COVER ARTIST",l_total:"TOTAL STREAMS OF COVERS MADE IN 2026",l_foot1:"WRAPPED/FORDESIGNERS",l_topart:"Top Artists",l_topsong:"Top Songs",l_tstream:"Total Streams",l_tgenre:"Top Genre",l_foot2:"WRAPPED/FORDESIGNERS",name:"NAME",total1:"48,213",total2:"48,213",genre:"Indie Pop",title3:"My Top Cover Arts",
   a1:"Phoebe Bridgers",a2:"Fred again..",a3:"Mitski",a4:"Tame Impala",a5:"Charli xcx",
   s1:"Motion Sickness",s2:"Delilah",s3:"Washing Machine Heart",s4:"The Less I Know",s5:"360",
   t1:"Punisher",r1:"Phoebe Bridgers",t2:"Actual Life 3",r2:"Fred again..",t3:"Be the Cowboy",r3:"Mitski",t4:"Currents",r4:"Tame Impala",t5:"Brat",r5:"Charli xcx"};
 let D={...SAMPLE};
-try{const v=JSON.parse(localStorage.getItem('gs-wrap'));if(v)D={...D,...v}}catch(e){}
+try{const v=JSON.parse(localStorage.getItem('gs-wrap'));if(v){if(localStorage.getItem('gs-wrap-v')!=='2'){delete v.name;localStorage.setItem('gs-wrap-v','2');localStorage.setItem('gs-wrap',JSON.stringify({...v,name:'NAME'}))}D={...D,...v}}}catch(e){}
 const IM={p0:null,p1:null,c1:null,c2:null,c3:null,c4:null,c5:null};
 let BG=[null,null,null],cur=0,wres=0;
 $('#artists').insertAdjacentHTML('beforeend',[1,2,3,4,5].map(i=>`<div class="it"><span>${i}</span><input type="text" data-k="a${i}" maxlength="28" aria-label="Top artist ${i}"></div>`).join(''));
