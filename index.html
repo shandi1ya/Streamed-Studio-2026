@@ -141,6 +141,9 @@ input[type=range]{width:100%;accent-color:#d8f56a;height:28px}
 .f{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;display:none;gap:16px}
 .f.on{display:grid}
 .f h3{font-size:22px}
+.more{border-top:1px solid var(--line);padding-top:12px}
+.more summary{cursor:pointer;font:700 15px Brown,sans-serif;min-height:44px;display:flex;align-items:center}
+.more .two{margin-top:8px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .list{display:grid;gap:8px}
 .list .it{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center}
@@ -193,7 +196,7 @@ footer b{font:900 16px Brown,sans-serif;color:var(--ink)}
 
 <section class="band" id="wrapped">
   <div class="wrap">
-    <div class="head"><h2>Make your own Wrapped</h2><p>Three story pages, 3:4. Fill in your name, photos and favourites; the pages update as you type. Photos stay in your browser.</p></div>
+    <div class="head"><h2>Make your own Wrapped</h2><p>Three story pages, 3:4. Every word on the three pages is editable, and the pages update as you type. Photos stay in your browser.</p></div>
     <div class="maker">
       <div class="pages" id="pages">
         <canvas id="big" width="1080" height="1440" aria-label="Selected recap page preview"></canvas>
@@ -214,6 +217,7 @@ footer b{font:900 16px Brown,sans-serif;color:var(--ink)}
           <label class="drop photo" id="ph0">Add your photo (shown in the circle)<input type="file" accept="image/*" data-img="p0"></label>
           <label>Your name<input type="text" data-k="name" maxlength="24"></label>
           <label>Stream total<input type="text" data-k="total1" maxlength="16"></label>
+          <details class="more" open><summary>Edit the page labels</summary><div class="two"><label>Top line<input type="text" data-k="l_swipe" maxlength="40"></label><label>Card side title<input type="text" data-k="l_wrapped" maxlength="20"></label><label>Card side label<input type="text" data-k="l_cover" maxlength="24"></label><label>Label above stream total<input type="text" data-k="l_total" maxlength="48"></label><label>Footer<input type="text" data-k="l_foot1" maxlength="32"></label></div></details>
         </form>
         <form class="f" data-p="1" onsubmit="return false">
           <h3>Top lists</h3>
@@ -226,6 +230,7 @@ footer b{font:900 16px Brown,sans-serif;color:var(--ink)}
             <label>Total streams<input type="text" data-k="total2" maxlength="12"></label>
             <label>Top genre<input type="text" data-k="genre" maxlength="18"></label>
           </div>
+          <details class="more" open><summary>Edit the page labels</summary><div class="two"><label>Artists heading<input type="text" data-k="l_topart" maxlength="20"></label><label>Songs heading<input type="text" data-k="l_topsong" maxlength="20"></label><label>Streams heading<input type="text" data-k="l_tstream" maxlength="20"></label><label>Genre heading<input type="text" data-k="l_tgenre" maxlength="20"></label><label>Footer<input type="text" data-k="l_foot2" maxlength="32"></label></div></details>
         </form>
         <form class="f" data-p="2" onsubmit="return false">
           <h3>Cover arts</h3>
@@ -560,7 +565,7 @@ sync();
 
 /* ---------- Wrapped maker ---------- */
 const PW=2160,PH=2880;
-const SAMPLE={name:"Alex Rivera",total1:"48,213",total2:"48,213",genre:"Indie Pop",title3:"My Top Cover Arts",
+const SAMPLE={l_swipe:"SWIPE FOR MORE",l_wrapped:"2026WRAPPED",l_cover:"COVER ARTIST",l_total:"TOTAL STREAMS OF COVERS MADE IN 2026",l_foot1:"WRAPPED/FORDESIGNERS",l_topart:"Top Artists",l_topsong:"Top Songs",l_tstream:"Total Streams",l_tgenre:"Top Genre",l_foot2:"WRAPPED/FORDESIGNERS",name:"Alex Rivera",total1:"48,213",total2:"48,213",genre:"Indie Pop",title3:"My Top Cover Arts",
   a1:"Phoebe Bridgers",a2:"Fred again..",a3:"Mitski",a4:"Tame Impala",a5:"Charli xcx",
   s1:"Motion Sickness",s2:"Delilah",s3:"Washing Machine Heart",s4:"The Less I Know",s5:"360",
   t1:"Punisher",r1:"Phoebe Bridgers",t2:"Actual Life 3",r2:"Fred again..",t3:"Be the Cowboy",r3:"Mitski",t4:"Currents",r4:"Tame Impala",t5:"Brat",r5:"Charli xcx"};
@@ -579,6 +584,9 @@ function cover(ctx,img,x,y,w,h){const s=Math.max(w/img.width,h/img.height),sw=w/
 function fitText(ctx,t,font,size,max){let s=size;ctx.font=`${font.replace('$',s)}`;while(ctx.measureText(t).width>max&&s>10){s-=2;ctx.font=font.replace('$',s)}return s}
 function clip(ctx,t,max){if(ctx.measureText(t).width<=max)return t;while(t.length&&ctx.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'}
 function placeholder(ctx,x,y,w,h,label,round){ctx.save();ctx.fillStyle='#ecebf5';if(round){ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2,0,7);ctx.fill()}else ctx.fillRect(x,y,w,h);ctx.fillStyle='#8a88a0';ctx.font='500 56px Usual';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+w/2,y+h/2);ctx.restore()}
+function label(ctx,k,o){const t=D[k]||'';if(!t)return;ctx.save();ctx.fillStyle=o.c;ctx.translate(o.x,o.y);if(o.r)ctx.rotate(o.r);ctx.scale(o.sx||1,1);
+  let sz=o.s;ctx.font=o.f.replace('$',sz);if('letterSpacing' in ctx)ctx.letterSpacing=(o.ls||0)+'px';const mw=o.m/(o.sx||1);while(ctx.measureText(t).width>mw&&sz>8){sz-=1;ctx.font=o.f.replace('$',sz)}
+  ctx.textAlign=o.a||'left';ctx.fillText(t,0,0);ctx.restore()}
 function page(n,ctx){
   ctx.clearRect(0,0,PW,PH);
   if(BG[n])ctx.drawImage(BG[n],0,0,PW,PH);else{ctx.fillStyle='#1a1a1a';ctx.fillRect(0,0,PW,PH)}
@@ -587,6 +595,11 @@ function page(n,ctx){
     const cx=968.5,cy=961,R=501;
     if(IM.p0){ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();cover(ctx,IM.p0,cx-R,cy-R,R*2,R*2);ctx.restore()}
     else placeholder(ctx,cx-R,cy-R,R*2,R*2,'Your photo',1);
+    label(ctx,'l_swipe',{x:1079,y:122,f:'$px BrownXB',s:60,sx:1.3,c:'#9e9eee',a:'center',m:1500});
+    label(ctx,'l_wrapped',{x:1655,y:574,r:Math.PI/2,f:'italic $px BrownCond',s:150,c:'#10121c',m:640});
+    label(ctx,'l_cover',{x:1694,y:1452,r:Math.PI/2,f:'$px Brown',s:74,c:'#1c163f',m:450,ls:6});
+    label(ctx,'l_total',{x:384,y:2122,r:.0411,f:'$px BrownXB',s:40,sx:1.25,c:'#e0e4f8',m:1100});
+    label(ctx,'l_foot1',{x:932,y:2755,f:'800 $px Usual',s:66,c:'#9d98f0',m:900});
     ctx.fillStyle='#ecf2ff';
     ctx.save();ctx.transform(3.076,.1266,-.1266,3.076,382.5,1878.6);fitText(ctx,D.name||'',"$px BrownCond",96,318);ctx.fillText(D.name||'',0,0);ctx.restore();
     ctx.save();ctx.transform(2.547,.1049,-.1049,2.547,372.7,2327.2);fitText(ctx,D.total1||'',"$px BrownCond",96,385);ctx.fillText(D.total1||'',0,0);ctx.restore();
@@ -594,6 +607,11 @@ function page(n,ctx){
   if(n===1){
     if(IM.p1)cover(ctx,IM.p1,512,156,1139,1139);else placeholder(ctx,512,156,1139,1139,'Your photo');
     const list=(x,keys,col,max)=>{ctx.save();ctx.fillStyle=col;ctx.transform(.884,0,0,.927,x,1740.8);ctx.font='500 83.3px Usual';keys.forEach((k,i)=>{const t=clip(ctx,`${i+1} ${D[k]||''}`.trim(),max);ctx.fillText(t,0,i*100)});ctx.restore()};
+    label(ctx,'l_topart',{x:391,y:1615,f:'$px Usual',s:53,c:'#c98a89',m:680});
+    label(ctx,'l_topsong',{x:1117,y:1615,f:'$px Usual',s:53,c:'#c98a89',m:700});
+    label(ctx,'l_tstream',{x:399,y:2330,f:'$px Usual',s:53,c:'#dc8889',m:680});
+    label(ctx,'l_tgenre',{x:1116,y:2336,f:'$px Usual',s:53,c:'#dc8889',m:700});
+    label(ctx,'l_foot2',{x:933,y:2767,f:'800 $px Usual',s:66,c:'#f79790',m:900});
     list(366.2,['a1','a2','a3','a4','a5'],'#fd918f',700);
     list(1117.2,['s1','s2','s3','s4','s5'],'#f9948c',820);
     ctx.fillStyle='#fd918f';
