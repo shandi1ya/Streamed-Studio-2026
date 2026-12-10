@@ -10,7 +10,7 @@
    IDEA: a record-sleeve proof sheet: neon prints laid out on black, with a press beside it
    PICTURE: the live gradient canvas and the three recap pages themselves
    COLOUR and TYPE: near-black ground, lavender #9ea1ff lead, salmon #fd918f support, acid #e7ff5e accent; Brown Pro + Usual
-   LAYOUT: sticky nav, huge centred name over a fan of presets, 3D preset reel with lightbox, press (canvas left, controls right), recap maker (pages + form) */
+   LAYOUT: sticky nav, live cursor-led gradient hero with giant condensed name, tilted recap pages and a preset ticker, 3D preset reel with lightbox, press (canvas left, controls right), recap maker (pages + form) */
 @font-face{font-family:"Brown";src:url(fonts/brown-pro-regular.woff2) format("woff2");font-weight:400}
 @font-face{font-family:"Brown";src:url(fonts/brown-pro-bold.woff2) format("woff2");font-weight:700}
 @font-face{font-family:"Brown";src:url(fonts/brown-pro-black.woff2) format("woff2");font-weight:900}
@@ -34,26 +34,35 @@ nav .logo i{font-style:normal;color:var(--lav)}
 nav a.l{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0}
 nav a.l:hover{color:var(--ink)}
 nav .vol{font:700 13px Brown,sans-serif;border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--acid)}
-.hero{position:relative;overflow:hidden;padding:clamp(36px,5vw,72px) max(5vw,16px) 0;isolation:isolate}
-.hero .glow{position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;pointer-events:none}
-.hero .glow img{position:absolute;width:55%;aspect-ratio:4/5;object-fit:cover;filter:blur(60px) saturate(1.6);opacity:.75;border-radius:50%}
-.hero .glow img:nth-child(1){left:-8%;top:10%}.hero .glow img:nth-child(2){right:-8%;top:0}
-.hero .hw{max-width:1240px;margin:0 auto;text-align:center;display:grid;justify-items:center;gap:18px}
-.hero .tag{display:inline-flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);border:1px solid var(--line);background:rgba(18,18,18,.6);border-radius:99px;padding:6px 14px 6px 6px}
-.hero .tag b{font:700 12px Brown,sans-serif;background:var(--acid);color:#111;border-radius:99px;padding:4px 10px}
-.hero h1{font-size:clamp(56px,10.5vw,156px);letter-spacing:-.045em;line-height:.88}
-.hero h1 .n2{display:block;color:transparent;background:linear-gradient(90deg,#9ea1ff,#fd918f 50%,#e7ff5e);-webkit-background-clip:text;background-clip:text;padding-bottom:.06em}
-.hero .lede{max-width:56ch;color:#c9c8d8;font-size:clamp(16px,1.6vw,19px);margin:0}
-.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.cta a{display:inline-flex;align-items:center;text-decoration:none;min-height:52px;padding:0 24px;font-size:16px}
-.cta a.go{background:linear-gradient(100deg,#b9f0c6,#d8f56a 60%,#ecff9a);color:#111;border:0}
-.fan{position:relative;height:clamp(190px,24vw,330px);max-width:1100px;margin:clamp(24px,3.5vw,44px) auto 0}
-.fan button{all:unset;position:absolute;left:50%;bottom:-18%;width:clamp(130px,19vw,250px);aspect-ratio:4/5;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 30px 60px -20px rgba(0,0,0,.9);transform-origin:50% 120%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.fan button img{width:100%;height:100%;object-fit:cover;display:block}
-.fan button:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
-.fan button:hover{transform:var(--t) translateY(-26px)!important}
-.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 36px;padding:22px 0 26px;border-top:1px solid var(--line);position:relative;background:var(--bg);font-size:14px;color:var(--mute);z-index:9}
-.facts b{font:900 22px Brown,sans-serif;color:var(--ink);margin-right:6px}
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:min(calc(100svh - 64px),900px);display:grid;grid-template-rows:1fr auto;background:#141414}
+.hero .live{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 20% 100%,rgba(20,20,20,.92),rgba(20,20,20,.35) 55%,rgba(20,20,20,0)),linear-gradient(90deg,rgba(20,20,20,.55),rgba(20,20,20,0) 60%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(16px,3vw,48px);align-items:end;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(28px,4vw,48px);max-width:1440px;width:100%;margin:0 auto}
+.hero h1{font:400 clamp(92px,17.5vw,290px)/.8 BrownCond,"Arial Narrow",sans-serif;letter-spacing:-.02em;margin:0}
+.hero h1 span{display:block}
+.hero h1 .n1{color:#f4f2ff;text-shadow:0 10px 60px rgba(0,0,0,.35)}
+.hero h1 .n2{color:transparent;-webkit-text-stroke:clamp(1.5px,.22vw,3px) #f4f2ff;margin-left:.42em;margin-top:-.04em}
+.hero .lede{max-width:34ch;color:#e4e2f2;font-size:clamp(17px,1.5vw,20px);line-height:1.45;margin:clamp(18px,2.4vw,30px) 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.cta a{display:inline-flex;align-items:center;text-decoration:none;min-height:54px;padding:0 26px;font-size:16px}
+.cta a.go{background:#f4f2ff;color:#111;border:0}
+.cta a.go:hover{background:#fff}
+.cta a.ghost{background:rgba(20,20,20,.45);backdrop-filter:blur(8px);border-color:rgba(244,242,255,.35)}
+.stack{position:relative;height:clamp(300px,38vw,560px);perspective:1200px}
+.stack button{all:unset;position:absolute;width:52%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 40px 80px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.stack button canvas{width:100%;height:100%;display:block}
+.stack button:nth-child(1){left:0;top:14%;transform:rotate(-9deg);z-index:1}
+.stack button:nth-child(2){left:24%;top:2%;transform:rotate(2deg);z-index:3}
+.stack button:nth-child(3){left:46%;top:18%;transform:rotate(11deg);z-index:2}
+.stack button:hover,.stack button:focus-visible{transform:rotate(0) translateY(-18px) scale(1.04);z-index:4}
+.stack button:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+.ticker{overflow:hidden;border-top:1px solid rgba(244,242,255,.16);background:rgba(20,20,20,.7);backdrop-filter:blur(6px)}
+.ticker .tr{display:flex;width:max-content;animation:tick 60s linear infinite}
+.ticker span{font:400 clamp(22px,2.6vw,34px)/1 BrownCond,sans-serif;color:#f4f2ff;padding:14px 0;white-space:nowrap}
+.ticker i{display:inline-block;width:.55em;height:.55em;border-radius:50%;margin:0 .7em;vertical-align:.08em}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.stack{height:clamp(260px,70vw,420px);max-width:520px;width:100%;justify-self:center}.hero .lede{max-width:42ch}}
+@media(prefers-reduced-motion:reduce){.ticker .tr{animation:none}}
 .head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;margin-bottom:28px}
 .head h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.02em}
 .head p{color:var(--mute);margin:0;max-width:52ch}
@@ -178,15 +187,20 @@ footer b{font:900 16px Brown,sans-serif;color:var(--ink)}
 </nav>
 
 <header class="hero" id="top">
-  <div class="glow" aria-hidden="true"><img src="thumbs/prismatic-orbit.webp" alt=""><img src="thumbs/after-hours.webp" alt=""></div>
-  <div class="hw">
-    <span class="tag"><b>2026</b>Fan-made kit for your year-end recap</span>
-    <h1><span data-n1>Streamed</span> <span class="n2" data-n2>Studio</span></h1>
-    <p class="lede">Neon, grainy gradients and three ready-to-fill story pages. Pick a print, remix it, then post your year.</p>
-    <div class="cta"><a class="btn go" href="#wrapped">Make your Wrapped</a><a class="btn" href="#presets">Browse the presets</a></div>
+  <canvas class="live" id="live" aria-hidden="true"></canvas>
+  <div class="hgrid">
+    <div>
+      <h1 aria-label="Streamed Studio"><span class="n1" data-n1>Streamed</span><span class="n2" data-n2>Studio</span></h1>
+      <p class="lede">Turn your year of listening into three story pages, set on neon gradients you can remix.</p>
+      <div class="cta"><a class="btn go" href="#wrapped">Make your Wrapped</a><a class="btn ghost" href="#presets">Browse 30 presets</a></div>
+    </div>
+    <div class="stack" id="stack" aria-label="Your three recap pages">
+      <button data-p="0" aria-label="Edit page 1, your card"><canvas width="540" height="720"></canvas></button>
+      <button data-p="1" aria-label="Edit page 2, top lists"><canvas width="540" height="720"></canvas></button>
+      <button data-p="2" aria-label="Edit page 3, cover arts"><canvas width="540" height="720"></canvas></button>
+    </div>
   </div>
-  <div class="fan" id="fan"></div>
-  <div class="facts"><span><b>30</b>presets</span><span><b>6</b>patterns</span><span><b>8</b>palettes</span><span><b>3</b>story pages</span></div>
+  <div class="ticker" aria-hidden="true"><div class="tr" id="tick"></div></div>
 </header>
 
 <section class="band" id="wrapped">
@@ -322,9 +336,8 @@ const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(
 /* site name: change these two words to rename everywhere */
 const NAME=["Streamed","Studio"];
 $$('[data-n1]').forEach(e=>e.textContent=NAME[0]);$$('[data-n2]').forEach(e=>e.textContent=NAME[1]);document.title=NAME.join(' ')+' 2026';
-const FAN=["sound-waves","candy-current","event-horizon","rose-dust","electric-tide"];
-$('#fan').innerHTML=FAN.map((p,i)=>{const d=i-2,t=`translateX(calc(-50% + ${d*68}%)) rotate(${d*8}deg) translateY(${Math.abs(d)*6}%)`;return `<button style="--t:${t};transform:${t};z-index:${5-Math.abs(d)}" data-p="${p}" aria-label="Preview ${nice(p)}"><img src="thumbs/${p}.webp" alt=""></button>`}).join('');
-$('#fan').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.p)};
+const TCOL=["#9ea1ff","#fd918f","#e7ff5e","#7df2d0","#ffb13d"];
+const tk=PRESETS.map((p,i)=>`<span>${nice(p)}<i style="background:${TCOL[i%5]}"></i></span>`).join('');$('#tick').innerHTML=tk+tk;
 const CAT={"acid-gateway":"Orbit","after-hours":"Orbit","airwaves":"Flow","amber-portal":"Portal","blue-spectrum":"Spectrum","candy-current":"Flow","colour-spill":"Scatter","deep-space":"Portal","dream-entrance":"Portal","electric-tide":"Flow","ember-ring":"Orbit","event-horizon":"Portal","frequency":"Echo","heat-map":"Spectrum","infrared-bloom":"Spectrum","magnetic-field":"Orbit","midnight-current":"Flow","neon-particles":"Scatter","pastel-spectrum":"Spectrum","prismatic-orbit":"Orbit","radioactive":"Spectrum","rose-dust":"Scatter","signal-flare":"Echo","soft-signals":"Scatter","solar-echo":"Echo","sound-waves":"Echo","sunset-static":"Orbit","thermal-stream":"Flow","velvet-resonance":"Echo","wild-sparks":"Scatter"};
 const car=$('#car'),N=PRESETS.length;
 car.innerHTML=PRESETS.map((p,i)=>`<div class="c" data-i="${i}" role="option" aria-label="${nice(p)}"><img src="thumbs/${p}.webp" alt="" draggable="false"><b>${nice(p)}</b><small>${CAT[p]} · 1080 × 1350</small></div>`).join('');
@@ -552,6 +565,18 @@ async function recordVideo(){
   rec.start(250);requestAnimationFrame(step);
 }
 $('#dl').onclick=()=>{if(S.mode==='video'){recordVideo();return}const [W,H]=dims();save(render(W,H),`${slug()}-${W}x${H}.png`)};
+/* hero: live gradient that leans toward the cursor */
+{
+  const lc=$('#live'),HS={pattern:"Orbit",palette:"Ultraviolet",grain:35,soft:40,rot:0,aspect:0,res:0,seed:20261,mode:"image",src:null};
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let mx=.5,my=.5,cx=.5,cy=.5,on=true,last=0,hraf=0;
+  const size=()=>{const r=lc.getBoundingClientRect(),k=Math.min(1,560/Math.max(1,r.width));lc.width=Math.max(160,Math.round(r.width*k));lc.height=Math.max(160,Math.round(r.height*k))};
+  const draw=now=>{hraf=0;if(!on)return;if(now-last>33){last=now;cx+=(mx-cx)*.08;cy+=(my-cy)*.08;const keep=S;S={...HS,rot:(cx-.5)*40,palette:cx<.33?"Ultraviolet":cx<.66?"Afterglow":"Coral"};try{render(lc.width,lc.height,still?0:((now/9000)%1)||1e-6,lc)}finally{S=keep}
+      lc.style.transform=`scale(1.06) translate(${(cx-.5)*-2}%,${(cy-.5)*-2}%)`}
+    if(!still)hraf=requestAnimationFrame(draw)};
+  const hero=$('#top');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;if(still&&!hraf)hraf=requestAnimationFrame(draw)});
+  new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on&&!hraf)hraf=requestAnimationFrame(draw)}).observe(hero);
+  new ResizeObserver(()=>{size();last=0;if(!hraf)hraf=requestAnimationFrame(draw)}).observe(lc);
+}
 if(S.src)loadBase(S.src);
 new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){preloadAll();ob.disconnect()}},{rootMargin:'600px'}).observe($('#generator'));
 $('#src').addEventListener('pointerover',e=>{const b=e.target.closest('button[data-v]');if(b&&b.dataset.v)loadBase(b.dataset.v)});
@@ -613,12 +638,14 @@ function page(n,ctx){
   }
 }
 const pv=$$('#pages figure canvas').map(c=>c.getContext('2d')),bx=$('#big').getContext('2d');
-function drawAll(){pv.forEach((x,i)=>{x.setTransform(540/PW,0,0,720/PH,0,0);page(i,x)});bx.setTransform(.5,0,0,.5,0,0);page(cur,bx)}
+const hs=$$('#stack canvas').map(c=>c.getContext('2d'));
+function drawAll(){pv.forEach((x,i)=>{x.setTransform(540/PW,0,0,720/PH,0,0);page(i,x);hs[i].clearRect(0,0,540,720);hs[i].drawImage(x.canvas,0,0)});bx.setTransform(.5,0,0,.5,0,0);page(cur,bx)}
 let wr=0;const redraw=()=>{cancelAnimationFrame(wr);wr=requestAnimationFrame(drawAll)};
 $('#wrapped').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;D[k]=e.target.value;try{localStorage.setItem('gs-wrap',JSON.stringify(D))}catch(_){}redraw()});
 $('#wrapped').addEventListener('change',async e=>{const id=e.target.dataset.img;if(!id||!e.target.files[0])return;
   try{const f=e.target.files[0],url=URL.createObjectURL(f),im=await loadImg(url);IM[id]=im;const lab=e.target.parentElement;lab.style.backgroundImage=`url("${url}")`;lab.classList.add('has');redraw()}catch(_){toast('That file is not an image I can read')}});
 function select(n){cur=n;$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===n));$$('.f').forEach(f=>f.classList.toggle('on',+f.dataset.p===n));$$('#pages figure').forEach(f=>f.setAttribute('aria-current',+f.dataset.p===n));redraw()}
+$('#stack').onclick=e=>{const b=e.target.closest('button');if(!b)return;select(+b.dataset.p);$('#wrapped').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)select(+b.dataset.p)};
 $('#pages').onclick=e=>{const f=e.target.closest('figure');if(f)select(+f.dataset.p)};
 function full(n){const s=wres?1:.5,c=document.createElement('canvas');c.width=PW*s;c.height=PH*s;const x=c.getContext('2d');x.scale(s,s);page(n,x);return c}
