@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ld-lock">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -185,9 +185,31 @@ footer b{font:900 16px Brown,sans-serif;color:var(--ink)}
 @media(max-width:600px){.lbn{display:none}.lbact{width:100%}.lbact button{flex:1}}
 @media(max-width:900px){.maker,.press{grid-template-columns:minmax(0,1fr)}.pages,.stage{position:relative;top:auto}.stage{min-height:0}#big{max-height:62vh}.stage canvas{max-height:64vh}.thumbs{max-width:360px}}
 @media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;gap:18px;padding:8px 16px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent)}nav::-webkit-scrollbar{display:none}nav>*{flex:none}nav .logo{margin-right:6px}nav .vol{margin-right:24px}.ctl,.f{padding:18px;border-radius:18px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;justify-items:center}.stage{padding:12px;border-radius:18px}.cov{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.pills.p5{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
+
+/* loader */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.ld-lock,html.ld-lock body{overflow:hidden}
+#ld{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:clamp(18px,3vh,26px);padding:24px;background:radial-gradient(120% 80% at 50% 40%,#1b1a2b,#121212 60%);transition:opacity .6s ease,visibility .6s;animation:ldauto .6s 9s forwards}
+#ld.done{opacity:0;visibility:hidden;pointer-events:none}
+#ld::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ld-orb{position:relative;width:clamp(150px,42vw,220px);aspect-ratio:1;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.ld-orb i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from var(--a,0deg),#9ea1ff,#fd918f,#e7ff5e,#7df2d0,#9ea1ff);-webkit-mask:radial-gradient(closest-side,transparent 64%,#000 66%,#000 84%,transparent 86%);mask:radial-gradient(closest-side,transparent 64%,#000 66%,#000 84%,transparent 86%);animation:ldspin 2.8s linear infinite}
+.ld-orb b{position:absolute;inset:-6%;filter:blur(26px) saturate(1.6);opacity:.95}
+.ld-orb>i{filter:blur(2px) saturate(1.25)}
+#ld.done .ld-orb{transform:scale(1.25)}
+.ld-name{font:900 clamp(30px,8vw,46px)/1 Brown,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;color:var(--ink,#f4f4f4);text-align:center}
+.ld-name i{font-style:normal;color:transparent;background:linear-gradient(90deg,#9ea1ff,#fd918f,#e7ff5e,#7df2d0,#9ea1ff) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;animation:flow 2.4s linear infinite}
+.ld-bar{width:clamp(160px,46vw,240px);height:3px;border-radius:3px;background:#2b2b33;overflow:hidden}
+.ld-bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#9ea1ff,#fd918f,#e7ff5e)}
+.ld-pct{margin:-8px 0 0;font:500 13px Usual,sans-serif;color:#9a9aa6;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+@keyframes ldspin{to{transform:rotate(1turn)}}
+@keyframes ldauto{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#ld{animation:ldauto .3s 9s forwards!important}.ld-orb,#ld.done .ld-orb{transform:none}}
 </style>
 </head>
 <body>
+<div id="ld" role="status" aria-live="polite"><div class="ld-orb" aria-hidden="true"><b><i></i></b><i></i></div><div class="ld-name" aria-hidden="true">Streamed <i>Studio</i></div><div class="ld-bar" aria-hidden="true"><i id="ldBar"></i></div><p class="ld-pct"><span class="sr">Loading Streamed Studio, </span><span id="ldPct">0</span>%</p></div>
+<noscript><style>#ld{display:none}html.ld-lock,html.ld-lock body{overflow:auto}</style></noscript>
 <nav>
   <a class="logo" href="#top"><span data-n1>Streamed</span> <i data-n2>Studio</i></a>
   <a class="l" href="#wrapped">Make your Wrapped</a>
@@ -680,6 +702,19 @@ Promise.all(['900 20px Brown','20px BrownXB','20px BrownCond','500 20px Usual','
 ['page1','page2','page3'].forEach((p,i)=>loadImg(`bg/${p}.jpg`).then(im=>{BG[i]=im;redraw()}).catch(()=>{}));
 drawAll();
 }
+</script>
+<script>
+(()=>{const ld=document.getElementById('ld');if(!ld)return;const bar=document.getElementById('ldBar'),pc=document.getElementById('ldPct'),root=document.documentElement,t0=performance.now(),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,MIN=rm?200:650,MAX=7000;
+  const jobs=[];
+  if(document.fonts&&document.fonts.load)for(const f of['900 40px Brown','700 16px Brown','400 16px Usual','500 16px Usual'])jobs.push(document.fonts.load(f));
+  document.querySelectorAll('.hero img').forEach(im=>jobs.push(im.complete?0:new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true})})));
+  const N=jobs.length||1;let n=0,shown=0,fin=false;
+  jobs.forEach(j=>Promise.resolve(j).catch(()=>{}).then(()=>{n++}));
+  const end=()=>{if(fin)return;fin=true;bar.style.transform='scaleX(1)';pc.textContent='100';ld.classList.add('done');root.classList.remove('ld-lock');setTimeout(()=>ld.remove(),800)};
+  const step=now=>{if(fin)return;const el=now-t0,real=n/N;shown=rm?real:Math.min(real,shown+Math.max((real-shown)*.16,.012));bar.style.transform=`scaleX(${shown.toFixed(3)})`;pc.textContent=Math.round(shown*100);
+    if((real>=1&&shown>=.995&&el>=MIN)||el>=MAX)return end();requestAnimationFrame(step)};
+  requestAnimationFrame(step);setTimeout(end,MAX+500);
+})();
 </script>
 </body>
 </html>
