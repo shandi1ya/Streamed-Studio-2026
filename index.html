@@ -220,7 +220,7 @@ footer b{font:900 16px Brown,sans-serif;color:var(--ink)}
           <label class="drop photo" id="ph0">Add your photo (shown in the circle)<input type="file" accept="image/*" data-img="p0"></label>
           <label>Your name<input type="text" data-k="name" maxlength="24"></label>
           <label>Stream total<input type="text" data-k="total1" maxlength="16"></label>
-          <details class="more" open><summary>Edit the page labels</summary><div class="two"><label>Top line<input type="text" data-k="l_swipe" maxlength="40"></label><label>Card side title<input type="text" data-k="l_wrapped" maxlength="20"></label><label>Card side label<input type="text" data-k="l_cover" maxlength="24"></label><label>Label above stream total<input type="text" data-k="l_total" maxlength="48"></label><label>Footer<input type="text" data-k="l_foot1" maxlength="32"></label></div></details>
+          <details class="more" open><summary>Edit the page labels</summary><div class="two"><label>Top line<input type="text" data-k="l_swipe" maxlength="40"></label><label>Card side label<input type="text" data-k="l_cover" maxlength="24"></label><label>Label above stream total<input type="text" data-k="l_total" maxlength="48"></label><label>Footer<input type="text" data-k="l_foot1" maxlength="32"></label></div></details>
         </form>
         <form class="f" data-p="1" onsubmit="return false">
           <h3>Top lists</h3>
@@ -568,7 +568,7 @@ sync();
 
 /* ---------- Wrapped maker ---------- */
 const PW=2160,PH=2880;
-const SAMPLE={l_swipe:"SWIPE FOR MORE",l_wrapped:"2026WRAPPED",l_cover:"COVER ARTIST",l_total:"TOTAL STREAMS OF COVERS MADE IN 2026",l_foot1:"WRAPPED/FORDESIGNERS",l_topart:"Top Artists",l_topsong:"Top Songs",l_tstream:"Total Streams",l_tgenre:"Top Genre",l_foot2:"WRAPPED/FORDESIGNERS",name:"Alex Rivera",total1:"48,213",total2:"48,213",genre:"Indie Pop",title3:"My Top Cover Arts",
+const SAMPLE={l_swipe:"SWIPE FOR MORE",l_cover:"COVER ARTIST",l_total:"TOTAL STREAMS OF COVERS MADE IN 2026",l_foot1:"WRAPPED/FORDESIGNERS",l_topart:"Top Artists",l_topsong:"Top Songs",l_tstream:"Total Streams",l_tgenre:"Top Genre",l_foot2:"WRAPPED/FORDESIGNERS",name:"Alex Rivera",total1:"48,213",total2:"48,213",genre:"Indie Pop",title3:"My Top Cover Arts",
   a1:"Phoebe Bridgers",a2:"Fred again..",a3:"Mitski",a4:"Tame Impala",a5:"Charli xcx",
   s1:"Motion Sickness",s2:"Delilah",s3:"Washing Machine Heart",s4:"The Less I Know",s5:"360",
   t1:"Punisher",r1:"Phoebe Bridgers",t2:"Actual Life 3",r2:"Fred again..",t3:"Be the Cowboy",r3:"Mitski",t4:"Currents",r4:"Tame Impala",t5:"Brat",r5:"Charli xcx"};
@@ -599,7 +599,6 @@ function page(n,ctx){
     if(IM.p0){ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();cover(ctx,IM.p0,cx-R,cy-R,R*2,R*2);ctx.restore()}
     else placeholder(ctx,cx-R,cy-R,R*2,R*2,'Your photo',1);
     label(ctx,'l_swipe',{x:1079,y:122,f:'$px BrownXB',s:60,sx:1.3,c:'#9e9eee',a:'center',m:1500});
-    label(ctx,'l_wrapped',{x:1655,y:574,r:Math.PI/2,f:'italic $px BrownCond',s:150,c:'#10121c',m:640});
     label(ctx,'l_cover',{x:1694,y:1452,r:Math.PI/2,f:'$px Brown',s:74,c:'#1c163f',m:450,ls:6});
     label(ctx,'l_total',{x:384,y:2122,r:.0411,f:'$px BrownXB',s:40,sx:1.25,c:'#e0e4f8',m:1100});
     label(ctx,'l_foot1',{x:932,y:2755,f:'800 $px Usual',s:66,c:'#9d98f0',m:900});
