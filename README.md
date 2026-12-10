@@ -8,7 +8,7 @@ Works on phones, tablets and desktops. On touch screens, tap or drag on the Vide
 
 - **Presets:** 30 grainy neon gradients (1080 × 1350) in a 3D drag reel with a full-screen preview.
 - **Generator:** edit any preset or build your own pattern; palette, grain, softness, rotation, aspect ratio, 1080/2160 px PNG export, and a Video mode: a 6 s looping clip with a slow liquid flow and its own hover or tap effect per preset (ripple, lens, pinch, swirl, bend, tilt, colour shift, spotlight, glitch, light trail).
-- **Loader:** a short neon ring loader whose progress follows the fonts and hero images; it never waits more than 7 s.
+- **Loader:** preset prints flick past in a stack while a big percentage counts up with the fonts and images loading; then the screen lifts away. Shows at least 1.2 s, never more than 5 s.
 - **Make your Wrapped:** fill three story pages (photo, name, stream total, top artists/songs, genre, cover arts) and download them as PNGs.
 
 ## Run it
