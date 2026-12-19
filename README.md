@@ -2,7 +2,14 @@
 
 A fan-made gradient studio and year-end recap maker. Not affiliated with, endorsed by or connected to Spotify.
 
-Live site: https://streamedstudio2026.vercel.app
+[Browse presets](https://streamedstudio2026.vercel.app/#presets) · [Open the generator](https://streamedstudio2026.vercel.app/#generator)
+
+<details>
+<summary><strong>Try a motion effect</strong></summary>
+
+Choose a preset, open the generator and switch to **Video**. Hover or drag across the preview, then try a second preset to compare how it reacts.
+
+</details>
 
 Works on phones, tablets and desktops. On touch screens, tap or drag on the Video preview to see each preset's effect.
 
